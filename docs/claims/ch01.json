@@ -540,6 +540,38 @@
       ]
     },
     {
+      "id": "C1-12",
+      "kind": "repo",
+      "claim": "`TestRoutes` 不用真的 `service`，而是傳入 `fakeLister`。`fakeLister` 只有一個方法 `List`。",
+      "claim_en": "`TestRoutes` does not use the real `service`; it passes a `fakeLister`. `fakeLister` has exactly one method, `List`.",
+      "checks": [
+        {
+          "type": "contains",
+          "file": "internal/handler/handler_test.go",
+          "text": "func (f fakeLister) List(context.Context) ([]service.Product, error) { return f.items, f.err }"
+        },
+        {
+          "type": "contains",
+          "file": "internal/handler/handler_test.go",
+          "text": "New(tt.lister, logger).ServeHTTP("
+        },
+        {
+          "type": "run",
+          "cmd": [
+            "git",
+            "grep",
+            "-c",
+            "-e",
+            "^func (f fakeLister)",
+            "ep01",
+            "--",
+            "internal/handler/handler_test.go"
+          ],
+          "output_contains": "handler_test.go:1"
+        }
+      ]
+    },
+    {
       "id": "X1-1",
       "kind": "reference",
       "claim": "ASP.NET Core 用 `AddScoped` 在服務容器登記介面與實作，由容器建立物件。Java 的 Spring 用 `@Autowired` 註解，由容器注入依賴。",

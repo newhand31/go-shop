@@ -532,6 +532,24 @@
       ]
     },
     {
+      "id": "C12-11",
+      "kind": "repo",
+      "claim": "`lifecycle.Group.Stop` 沒有逾時：程式註解寫明，忽略自己 context 的 goroutine 會讓 `Stop` 一直等，要等平台的強制終止才結束等待。",
+      "claim_en": "`lifecycle.Group.Stop` has no timeout: the code comment says a goroutine that ignores its context makes `Stop` wait, and only the platform's hard kill ends the wait.",
+      "checks": [
+        {
+          "type": "contains",
+          "file": "internal/platform/lifecycle/lifecycle.go",
+          "text": "It has no timeout: a goroutine that ignores its"
+        },
+        {
+          "type": "contains",
+          "file": "internal/platform/lifecycle/lifecycle.go",
+          "text": "context makes Stop wait, and the platform's hard kill ends the wait."
+        }
+      ]
+    },
+    {
       "id": "X12-1",
       "kind": "reference",
       "claim": "Go 的 `http.Server` 提供 `Shutdown`（優雅關閉）與 `Close`（立刻關閉）兩個方法，由程式自己決定順序。C# 的 .NET Generic Host 提供 `IHostApplicationLifetime`，用來處理優雅關機的工作。Spring Boot 預設啟用優雅關機，等待期限用 `spring.lifecycle.timeout-per-shutdown-phase` 設定。",
