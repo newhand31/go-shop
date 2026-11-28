@@ -1,6 +1,17 @@
 # TODO
 
-- [ ] **接手多語言計畫指揮窗，等作者看 C# 先行章並盯 P0b 錄影渲染**（交接自「go-shop｜多語言計畫指揮台（第九窗）｜進行中」）
+- [ ] **接手多語言計畫指揮窗，收 cs-shop ch02 並逐章驗收 P1 第三段**（交接自「go-shop｜多語言計畫第十指揮台｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十一個指揮窗）。這份計畫檔改動與本 todo 在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56），作者按合併前 main 看不到；auto mode 擋 `gh pr merge`，要作者按。
+  - 現況：P1 先行章 ch01 作者 2026-11-29 放行。產線本機 `main` 已 `git merge --no-ff feat/p1-cs-ch01`（08faee2）；`newhand31/shop-web#3`（head c6a3151）等作者按合併；三張縮圖作者還沒選。P1 狀態 `running`（整片 13 章）。
+  - 現況：P1 第三段（ch02–ch13 的 cs-shop 程式、tag、主張、契約等級，不做配音影片）驗收指令①–⑥寫在計畫檔 P1 節。執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521`（sonnet），一章一個 PR。ch02：`newhand31/cs-shop#2`（00a7970）、`newhand31/shop-contract#4`（8c1a756）機器驗收全過、全新 checker PASS（6 條 low，已轉給執行窗 ch03 起處理），等作者按合併。併後執行窗打 `ep02` 並回報 sha，指揮窗用真 tag 重跑 `claimcheck -strict docs/claims/ch02.json`，過了 ch02 才算完、執行窗開 ch03。驗收用的全新 clone 在本機 `p1s3-verify/`（長期 worktree 根目錄底下），每章重新 clone 或 fetch 到新 head。
+  - 現況：契約測試的 go-shop 迴歸在慢機器上 L08 會抖（新訂單讀到 expired），重跑即過；待排一片放寬 shop-contract L08 的時間。M3 產線章長閘門 regex 不認 `cs-chNN`，等 P0b 不再改產線 `scripts/` 再另開一片。第四段（12 章配音影片）等 P0b 錄影渲染做完與 M3 之後再規劃。P0f 點頭欄空著，不派。同時最多兩條線（P0b、P1）。
+  - 現況：時段規則：Docker 契約測試、k6、配音、錄影、渲染等重活前先 SendMessage 問 P0b 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`；它開錄影渲染前會通知指揮窗排序列。12 章窗：產線 `feat/p0b-chapters-a` HEAD 126e895（已含產線 main 08faee2），prep/voice/align/captions 都過，還沒錄影渲染；`go-shop` 的 `feat/p0b-chapters-a`（b8573a9、27b23f7）未推。它 context 已滿，可能換窗，交接在它的共用資料夾 progress.md，新窗會告知 local_ id。到停點照 orchestrate 第 3 節驗。
+  - 現況：封存：P1 第二段執行窗 `local_5f2524e0…` 已請它 wrapup。第七、第八、第九指揮窗與 P1 第二段執行窗都已收尾；封存前先看 `list_sessions {"linked": true}` 與 archive-gate。先行章窗鏈（`local_fa860364…`、`local_ec80beeb…`、`local_2e9951ea…`、`local_cb9273e6…`）在 P0b 做完前不封。第十指揮窗是第三段執行窗的父窗，第三段做完前不封。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，等作者看 C# 先行章並盯 P0b 錄影渲染**（交接自「go-shop｜多語言計畫指揮台（第九窗）｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
   - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十個指揮窗）。
   - 現況：P1 狀態 `decision`。第二段機器驗收全過：產線 `feat/p1-cs-ch01` 00d71f8 全新 clone 冷跑②③④（配音 592.1 秒）、`newhand31/shop-web#3`（c6a3151）冷跑⑤，全新 checker 第 2 輪 PASS。成品是指揮窗冷跑的產出，放在本機驗收資料夾 `p1-verify/out/`（長期 worktree 根目錄底下；長片、兩條 SRT、Short、三張縮圖）。P1 執行窗 `local_5f2524e0-7eb3-4935-adf0-0ca23448019f` 自己 `out/` 裡是修正前的舊版，不要拿給作者。作者說可以後：併 `shop-web#3`（merge commit、不刪分支）、產線 `git merge --no-ff feat/p1-cs-ch01` 進本機 `main`，P1 執行窗 wrapup，再派其餘 12 章（先跟作者確認是否同一執行窗續做）。作者要改就 SendMessage 回 P1 執行窗修，重配音前照時段規則問 12 章窗。
