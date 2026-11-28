@@ -427,6 +427,16 @@
       "sources": [
         "https://go.dev/blog/slices-intro"
       ]
+    },
+    {
+      "id": "X13-3",
+      "kind": "reference",
+      "claim": "C# 官方資料：lambda 運算式捕捉的是變數本身，不是變數當時的值。C# 的 `for` 迴圈只有一個迴圈變數，在迴圈裡建立的 lambda 會看到它最後的值；`foreach` 的迭代變數則是每一圈各有一份。",
+      "claim_en": "Official C# sources: a lambda expression captures the variable itself, not its value at that moment. A C# `for` loop has one loop variable, so lambdas created in the loop see its final value; the iteration variable of `foreach` is a fresh variable on each iteration.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements"
+      ]
     }
   ]
 }

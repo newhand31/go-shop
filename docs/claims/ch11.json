@@ -712,6 +712,16 @@
         "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html",
         "https://pkg.go.dev/context"
       ]
+    },
+    {
+      "id": "X11-2",
+      "kind": "reference",
+      "claim": "C# 的 `System.Diagnostics.Activity.Current` 用 `AsyncLocal` 保存目前的 Activity，隨非同步呼叫鏈自動流動，函式不用把它當參數傳。Go 沒有這種隱含的流動，trace 放在 `context.Context`，明確傳下去。",
+      "claim_en": "C# `System.Diagnostics.Activity.Current` holds the current Activity in an `AsyncLocal`, which flows along the async call chain on its own, so functions do not take it as a parameter. Go has no such implicit flow: the trace lives in a `context.Context` that is passed explicitly.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.activity.current",
+        "https://pkg.go.dev/context"
+      ]
     }
   ]
 }
