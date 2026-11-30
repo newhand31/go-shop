@@ -1,6 +1,17 @@
 # TODO
 
-- [ ] **接手多語言計畫指揮窗，收 cs-shop ch02 並逐章驗收 P1 第三段**（交接自「go-shop｜多語言計畫第十指揮台｜進行中」）
+- [ ] **接手多語言計畫指揮窗，收 cs-shop ch03 並開 ch04**（交接自「go-shop#56｜指揮多語言計畫 P1 第三段｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示（2026-11-30）：fresh checker 審過、沒有中高疑慮就合併、收尾、封存、開下一步；只在每系列先行章、機器修三輪不過、公開發佈、P7 動工前介入。auto mode 擋 `gh pr merge` 時整理清單請作者按。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`）；作者按合併前 main 看不到。新窗認領後把標頭的第十一個指揮窗那句改成自己接手；PR 56 併掉之後狀態改走新的 `feat/` 分支。
+  - 現況：ch02 accepted（`ep02` 指 0853a6a）。ch03：`newhand31/cs-shop#3`（head 04adefb）、`newhand31/shop-contract#5`（head d4da558）機器驗收①–⑥全過、全新 checker 第 2 輪 PASS（rounds.py APPROVE），`gh pr merge` 被 auto mode 擋，等作者按。併後請執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521` 在 merge commit 打 `ep03` 回報 sha，新指揮窗用真 tag 重跑③（`claimcheck -strict docs/claims/ch03.json`），過了標 ch03 accepted、請執行窗開 ch04，並把 checker 的 N1（空內容的 429、503 錯誤碼要用 `rate_limited`、`busy`）、N2（`ApiError.cs` 註解用語）一起處理。checker 結論檔在第十指揮窗的共用筆記資料夾 `checker-cs-ch03-r1.md`、`-r2.md`。
+  - 現況：已定的決策（計畫檔④修訂，e64c904）：每章 PR 列「本 tag 必過的等級清單」，清單只增不減，沒列的等級寫明缺什麼、哪章補；本章概念沒有等級可過時用 cs-shop 自己的測試＋帶 `output_contains` 的主張證明；ch12、ch13 的 tag 要 L1–L11 全 PASS。契約測試本身不拆。
+  - 現況：待排：`shop-contract` 的 `docs/gaps.md` 寫「每個 tag 通過到自己章節的等級」，跟④修訂矛盾，要改文字；shop-contract L08 在慢機器上會抖；M3 產線章長閘門 regex 不認 `cs-chNN`（等 P0b 不再改產線 `scripts/`）；第四段配音影片等 P0b 與 M3 之後規劃。`newhand31/shop-web#3` 等作者按合併；ch01 三張縮圖作者還沒選。P0f 未點頭不派。同時最多兩條線。
+  - 現況：時段規則：Docker 契約測試等重活前先 SendMessage 問 P0b 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`（2026-11-30 它閒置、沒錄影渲染；它在 go-shop 的認領已 STALE）。P0b 產線 `feat/p0b-chapters-a` 仍是 126e895，不是可驗停點。
+  - 現況：封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗鏈在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、`shop-web`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，收 cs-shop ch02 並逐章驗收 P1 第三段**（交接自「go-shop｜多語言計畫第十指揮台｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
   - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十一個指揮窗）。這份計畫檔改動與本 todo 在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56），作者按合併前 main 看不到；auto mode 擋 `gh pr merge`，要作者按。
   - 現況：P1 先行章 ch01 作者 2026-11-29 放行。產線本機 `main` 已 `git merge --no-ff feat/p1-cs-ch01`（08faee2）；`newhand31/shop-web#3`（head c6a3151）等作者按合併；三張縮圖作者還沒選。P1 狀態 `running`（整片 13 章）。
