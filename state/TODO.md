@@ -1,5 +1,16 @@
 # TODO
 
+- [ ] **接手多語言計畫指揮窗，等作者看 C# 先行章並盯 P0b 錄影渲染**（交接自「go-shop｜多語言計畫指揮台（第九窗）｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十個指揮窗）。
+  - 現況：P1 狀態 `decision`。第二段機器驗收全過：產線 `feat/p1-cs-ch01` 00d71f8 全新 clone 冷跑②③④（配音 592.1 秒）、`newhand31/shop-web#3`（c6a3151）冷跑⑤，全新 checker 第 2 輪 PASS。成品是指揮窗冷跑的產出，放在本機驗收資料夾 `p1-verify/out/`（長期 worktree 根目錄底下；長片、兩條 SRT、Short、三張縮圖）。P1 執行窗 `local_5f2524e0-7eb3-4935-adf0-0ca23448019f` 自己 `out/` 裡是修正前的舊版，不要拿給作者。作者說可以後：併 `shop-web#3`（merge commit、不刪分支）、產線 `git merge --no-ff feat/p1-cs-ch01` 進本機 `main`，P1 執行窗 wrapup，再派其餘 12 章（先跟作者確認是否同一執行窗續做）。作者要改就 SendMessage 回 P1 執行窗修，重配音前照時段規則問 12 章窗。
+  - 現況：時段規則：P1 每個重活前先 SendMessage 問 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`，它回「可以」才跑；它開錄影、渲染前也會先通知指揮窗排序列。新念法規則由指揮窗轉 12 章窗加進產線 `config/pronunciation.json`。
+  - 現況：P0b 12 章：產線 `feat/p0b-chapters-a` 已 merge 產線 `main`（44c538e），HEAD 11937b0；12 章窗自述 prep/voice/align/captions 與 test/typecheck/verify 都 exit 0，還沒錄影、渲染，不是可驗停點。`go-shop` 的 `feat/p0b-chapters-a`（b8573a9）還沒推。收到可驗的停點照 orchestrate 第 3 節驗（全新 clone 冷跑＋全新 checker）。ch05 的 F1–F4 等 12 章配音告一段落再請先行章窗 `local_fa860364-f52d-4995-abab-ed8e9681a99f` 修。
+  - 現況：待排的切片：M3 產線章長閘門 regex 只認 `^(fixture-)?ch\d+$`，`cs-chNN` 會靜默跳過 8–10 分鐘檢查；等 P0b 不再改產線 `scripts/` 後另開一片。P0f 點頭欄空著，不派。同時最多兩條線（P0b、P1 已滿）。
+  - 現況：封存：第七指揮窗 `local_4aa85eac…` 封存被 archive-gate 擋（子孫第八窗、本窗、P1 執行窗未完）。第八窗 `local_b360d988…`、本窗（第九窗 `local_c1ade8f2-96c7-48d4-b986-bdcbad3f6969`）封了會連帶封 P1 執行窗，P1 做完前不封。先行章窗與上層（`local_ec80beeb…`、`local_2e9951ea…`、`local_cb9273e6…`）在 P0b 做完前不封，p0b-rest12 是它們的子孫。auto mode 擋 `gh pr merge` 時請作者按；產線是本機 repo，`git merge --no-ff` 本機做。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
 - [ ] **平實口播版公開前還要決定的三件事**（交接自「go-shop｜平實口播收尾：CI＋第 5 章去行號」）
   - 目標：平實口播版可以公開發佈：配音合法、事故情境有重現、英文版有著落。
   - 現況：主張已有 CI 守著。`.github/workflows/claims.yml` 在每次 push 跑 `go run ./cmd/claimcheck -strict`，runner 上 148 passed、0 failed、0 skipped。
@@ -11,7 +22,42 @@
   - 完成的樣子：四章的事故情境各有一條掛 `C` 的重現主張，或規範改寫成不要求。配音與英文版的實作由計畫的 P0a、P0b 驗收。
   - 工作鍵：newhand31/go-shop:feat/plain-voice-and-incidents
 
-- [ ] **接手多語言計畫指揮窗，驗 P1 第一段並等 P0b 先行章**（交接自「go-shop｜指揮多語言計畫 驗併 P0e2｜進行中」）
+- [x] **接手多語言計畫指揮窗，驗收 P1 cs-ch01 並盯 P0b 其餘 12 章**（交接自「go-shop｜多語言計畫第八指揮台｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第九個指揮窗）。
+  - 現況：P1 第二段執行窗 `local_5f2524e0-7eb3-4935-adf0-0ca23448019f`（sonnet）在跑 cs-ch01 的完整 build；做完會量章長、問過 12 章窗再 build cs-short01，然後 commit 產線分支、推 `shop-web` 並開 PR，回報 sha 與 PR 號。收到後照計畫檔 P1 節第二段驗收指令①–⑦在全新 clone 冷跑，再開全新 checker；過了狀態改 `decision`，把成品給作者看先行章。進度細節在計畫檔 P1 證據欄。
+  - 現況：時段規則：P1 每個重活前先 SendMessage 問 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`，它回「可以」才跑。新念法規則由指揮窗轉 12 章窗加進產線 `config/pronunciation.json`。
+  - 現況：P0b 12 章：產線 `feat/p0b-chapters-a` 仍只有 66a6073、未含產線 `main` 的 3d39216（12 章窗說 align 穩定後在停點 merge，不 rebase）；`go-shop` 的 `feat/p0b-chapters-a`（b8573a9）還沒推。12 章窗下午曾三小時沒動作，多半在等作者核准權限。收到可驗的產出再照 orchestrate 第 3 節驗。ch05 的 F1–F4 等 12 章配音告一段落再請先行章窗 `local_fa860364-f52d-4995-abab-ed8e9681a99f` 修。
+  - 現況：P0f 點頭欄空著，不派。auto mode 擋 `gh pr merge` 時請作者按；作者 2026-11-28 說「合併」時指揮窗自己併過 PR 52。產線是本機 repo，`git merge --no-ff` 可以在本機做。
+  - 現況：封存：先行章窗與它的上層（`local_ec80beeb…`、`local_2e9951ea…`、`local_cb9273e6…`）在 P0b 做完前不封。第七個指揮窗 `local_4aa85eac…` 已是 ✅、可封；第八個指揮窗 `local_b360d988…` 收尾後可封，但封它會連帶封 P1 執行窗，P1 做完前不封。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+
+- [x] **接手多語言計畫指揮窗，派 P1 第二段並盯 P0b 其餘 12 章**（交接自「go-shop｜指揮多語言計畫 併 P0b 產線｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第八個指揮窗）。
+  - 現況：P0b 先行章段完成：PR 49 已併，產線分支 2026-11-28 併進產線 `main`（3d39216），驗收與兩輪 checker 的結果在計畫檔 P0b 證據欄。
+  - 現況：下一步是派 P1 第二段（cs-shop ch01 的英文口播、中文 CC、配音、店面錄影，照計畫檔 P1 節與「每章的驗收」後端章欄），依賴已滿足。派之前把驗收指令補成可執行的；它跟 P0b 12 章窗都動產線 repo，兩條線的檔案要分開（P1 只動 `episodes/cs-ch01*` 這類新資料夾，不改 scripts/src），配音與渲染會搶記憶體，派前先跟 12 章窗協調時段。同時最多兩條線：P0b 與 P1。
+  - 現況：P0b 其餘 12 章執行窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`，ch11、ch13 的子代理在等作者核准 Bash 權限；已請它把產線 `main` merge 進 `feat/p0b-chapters-a`。ch05 的 F1–F4 等 12 章配音告一段落再請先行章窗 `local_fa860364-f52d-4995-abab-ed8e9681a99f` 修。
+  - 現況：P0f 點頭欄空著，不派。auto mode 擋 `gh pr merge`，go-shop 的 PR 由作者按合併；產線是本機 repo，`git merge --no-ff` 可以在本機做。
+  - 現況：封存：協調窗 2、第五、第六指揮窗 2026-11-28 已封存。先行章窗與它的上層（`local_ec80beeb…`、`local_2e9951ea…`、`local_cb9273e6…`）在 P0b 做完前不封，封父窗會連帶封掉子窗。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+
+- [x] **接手多語言計畫指揮窗，等 P0b 先行章再派 P1 第二段與 P0f**（交接自「go-shop｜指揮多語言計畫 驗 P1 第一段｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭的「指揮台」要改成新窗（第七個指揮窗）。
+  - 現況：P1 第一段 2026-11-27 accepted：`newhand31/cs-shop#1`、`newhand31/shop-contract#3` 已併，`ep01` 在 3468d70，作者同意的那次移動已用掉，不再動。P1 狀態仍是 `running`，第二段（配音與影片）等 P0b 的產線分支併進產線 `main` 才派。ch02 起的「要失敗」主張檢查要加 `output_contains`。cs-shop 還沒有 CI。
+  - 現況：P0b 計畫檔仍寫 `running`，執行窗 `local_fa860364-f52d-4995-abab-ed8e9681a99f`。第六個指揮窗交接時（2026-11-28）`go-shop` 的 `feat/p0b-english-series` 已併（PR 49），計畫檔還沒跟上；產線分支有沒有併進產線 `main`、ch05 先行章作者看過沒，新指揮窗要用 git 實查，不採自述。
+  - 現況：P0f 已改成另外上傳的中文長片（BreezyVoice，作者定「另外上傳」），點頭欄空著，不派；也要等 P0b 的產線分支。
+  - 現況：封存：P0e2 執行窗 `local_6a2b2027-1ed9-40b2-9515-ea2543750e80` 仍因遠端控制連線封不掉，它的上層要等它封完；P0b 的上層在 P0b 做完前不封。P1 執行窗 `local_e192a284-fdb6-42d7-a1ab-d6babe066f2a` 已請它收尾。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+
+- [x] **接手多語言計畫指揮窗，驗 P1 第一段並等 P0b 先行章**（交接自「go-shop｜指揮多語言計畫 驗併 P0e2｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在四個時點介入：每個系列的先行章、機器修三輪不過、公開發佈、P7 全端旗艦片動工前。
   - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。每片的狀態、執行窗的 id 與工作鍵、證據都在各片那一節。標頭的「指揮台」要改成新窗。
   - 現況：P0a、P0c、P0d、P0e1、P0e2 是 `accepted`。P0e2 的 PR `newhand31/shop-web#2` 2026-11-26 已併（merge commit `62dbdf5`）；計畫檔的更新是 PR 38，已併。
