@@ -713,6 +713,15 @@
       "sources": [
         "https://pkg.go.dev/crypto/subtle#ConstantTimeCompare"
       ]
+    },
+    {
+      "id": "X7-3",
+      "kind": "reference",
+      "claim": "C# 的 `CryptographicOperations.FixedTimeEquals` 比對兩段位元組，耗時只跟長度有關，跟內容無關；內容相同回傳 `true`，否則回傳 `false`。",
+      "claim_en": "The C# method `CryptographicOperations.FixedTimeEquals` compares two byte sequences in a time that depends on their length, not their contents; it returns `true` when the contents are equal and `false` otherwise.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicoperations.fixedtimeequals"
+      ]
     }
   ]
 }

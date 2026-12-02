@@ -633,6 +633,16 @@
         "https://go.dev/ref/spec#Select_statements",
         "https://go.dev/ref/spec#Send_statements"
       ]
+    },
+    {
+      "id": "X10-2",
+      "kind": "reference",
+      "claim": "C# 的有容量 channel（預設滿載模式 `Wait`）：channel 滿的時候，`WriteAsync` 會等到有空位，`TryWrite` 立刻回傳 `false`。Java 有容量的 `BlockingQueue`：佇列滿的時候，`put` 會等，`offer(e)` 立刻回傳 `false`。",
+      "claim_en": "A C# bounded channel (default full mode `Wait`): `WriteAsync` waits for space when the channel is full, and `TryWrite` returns `false` at once. A capacity-bounded Java `BlockingQueue`: `put` waits when the queue is full, and `offer(e)` returns `false` at once.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/core/extensions/channels",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html"
+      ]
     }
   ]
 }
