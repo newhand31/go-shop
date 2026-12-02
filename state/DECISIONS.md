@@ -7,6 +7,12 @@
 
 <!-- entries below, newest first -->
 
+## [2026-12-02] 前端維持 Next.js（複決）：商品走 RSC+ISR、購物車由瀏覽器直打 API，否決 rewrites 代理
+- 選了: 本筆是複決，結論同 2026-11-24「多語言計畫」與「前後端同片」：前端維持 Next.js（SSR 全端框架＋shadcn），視覺要漂亮。補上資料流的做法：商品列表與商品頁由 Server Component 抓、ISR 快取約 60 秒；購物車、結帳、訂單由瀏覽器直接打 Go API 並帶 session cookie；Go API 補 CORS middleware（只允許前端網域、開 Allow-Credentials），前後端放同一主網域的子網域，沿用 SameSite=Lax。
+- 否決: Next.js rewrites 代理 API（所有訪客共用 Next server 一個 IP 的限流額度，人一多就整站 429）；Vite SPA＋Go embed 由 API 自己提供（同網域、無限流問題，但不符合真實電商的 SSR／SEO，也違反 11-24 的前端選型）。
+- 因為: 限流用 RemoteAddr 當 key、刻意不信 X-Forwarded-For（internal/handler/middleware.go），任何代理都會讓來源 IP 失真。使用者 2026-11-17 回「2，且要漂亮」選了 Next.js；2026-12-02 由另一個窗轉達使用者拍板「記 decision」。附帶：上 Azure Container Apps 後 ingress 本身也是代理，後端限流要另處理信任代理的 XFF。
+- refs: state/decisions/2026-11-24-204539-f51a378a.md（多語言計畫）、state/decisions/2026-11-24-211744-d5ae78eb.md（前後端同片）；internal/handler/middleware.go；docs/architecture.md
+
 ## [2026-11-26] 中文版：同一支影片加一條中文配音音軌（補充 11-24 語言與配音）
 - 選了: 每個系列仍只上傳一支長片，用 YouTube 多語言音軌掛英文與中文兩條配音，另附英文與中文兩條 CC。英文口播仍是唯一正本，中文配音由分鏡既有的 zh 產生，不另寫一份稿。段落長度取兩條配音較長的那條，短的補靜音，兩條音軌共用同一支畫面。產線的工作排成計畫的 P0f，依賴 P0b 的產線分支併完，用 ch05 試作。中文聲音還沒定：試作先量 Kokoro v1.1-zh、BreezyVoice、MeloTTS 在 CPU 的速度與術語念法，出試聽給作者選。Short 要不要另出燒中文字幕的版本，試作時再問作者。
 - 否決: 另外 render 獨立中文片並把畫面文字中文化（觀看時數拆成兩支、每個系列上傳兩次、畫面元件都要雙語）；維持只有中文 CC（邊看程式碼邊讀字幕吃力）；只替一部分系列或只替 Short 配中文（系列之間體驗不一致）；YouTube 自動配音（不支援英文配成中文）；F5-TTS（權重 CC-BY-NC，不可商用）；IndexTTS（授權說法互相矛盾）。
@@ -17,7 +23,7 @@
 - 選了: 後端長片用一個現成的示範店面（Next.js，就是 shop-web 的 apps/next 最小版）當驗收畫面，不教它的程式碼。每章開場在店面上重現事故，看後端錯的寫法、改成正解、跑契約測試，結尾回到店面確認事故不再發生。Go、C#、Rust 三支長片用同一個店面。店面畫面用 Playwright 自動錄。限流、可觀測性、優雅關機這類店面上看不出差別的章照舊用終端機與壓測圖。另做一支 Go＋Next.js 從頭做到尾的全端旗艦片（方案 D），其餘系列照舊。計畫加兩片：P0e 示範店面（依賴 P0a、P0d），P7 全端旗艦片（依賴 P0b、P3）；P0b、P1、P2、P5 改成也依賴 P0e。
 - 否決: 方案 B：每支長片同時教後端與前端。方案 C：維持分開，後端片只用契約測試與終端機驗收。
 - 因為: 使用者 2026-11-24 問「前後端可以在同一影片嗎?想要有API之後，有前端可以測試可看?」，看過推薦方案與替代方案後回覆「推薦方案 + D」。這兩句由規劃窗轉達給指揮窗，不是使用者直接對指揮窗說的。旗艦片的長度、排在哪、與 Go 系列和 React 系列重複的內容怎麼處理都沒談過，動工前要問使用者。
-- refs: docs/plans/2026-11-24-polyglot-program.md
+- refs: docs/plans/2026-11-24-polyglot-program.md；複決與資料流細節見 state/decisions/2026-12-02-171920-f57e67a0.md
 
 ## [2026-11-24] 成品形式：一個系列一支分章節的長片，Short 用來推廣長片
 - 選了: 一個系列上傳一支長片，各章是長片裡的 YouTube 章節，不單獨上傳。Short 每支講一個事故，結尾指向長片的對應章節。口播結構參考 JavaScript Mastery 兩支影片的逐字稿：開場先講痛點、每章先錯再對、每個功能跑一次看結果、每章最多一個生活比喻、結尾回顧加限制加下一步。
