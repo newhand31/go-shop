@@ -4,7 +4,7 @@
 
 - Code: tag `ep13-pitfalls`
 - Claims list: `docs/claims/ch13.json` (run `make claims` to check each one)
-- Length: 00:36
+- Length: 00:35
 - Each line is one segment: start time in the video first, claim ids last. The Chinese line under it is the sentence-by-sentence translation.
 
 - `00:00` A function finds the product and returns no error. The caller still takes the error branch.
@@ -15,8 +15,8 @@
   - interface 有型別和值。兩者都沒有，它才是 nil。
 - `00:19` The fix is to write return nil on the success path. The test passes: findFixed 1 returns a true nil. [C13-2, C13-3]
   - 修法是在成功的路徑寫 return nil。測試通過：findFixed 1 回傳真正的 nil。
-- `00:26` The command go vet stays silent here. So the defense is a rule, not a tool. [C13-5]
-  - go vet 在這裡沒有警告。所以防守靠規則，不靠工具。
+- `00:26` The command go vet stays silent here. So the defense is a rule. [C13-5]
+  - go vet 在這裡沒有警告。所以防守靠規則。
 - `00:31` The full story is in chapter 13 of the long video.
   - 完整的故事，在長片的第 13 章。
 

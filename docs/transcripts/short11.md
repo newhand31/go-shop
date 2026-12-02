@@ -4,7 +4,7 @@
 
 - Code: tag `ep11`
 - Claims list: `docs/claims/ch11.json` (run `make claims` to check each one)
-- Length: 00:38
+- Length: 00:39
 - Each line is one segment: start time in the video first, claim ids last. The Chinese line under it is the sentence-by-sentence translation.
 
 - `00:00` At two in the morning, support says checkout is slow. We open the log, and the log cannot say why.
@@ -13,11 +13,11 @@
   - 請求紀錄只有四個欄位，沒有請求編號。看不出哪幾行屬於同一個請求。
 - `00:13` The fix starts with a span for every request. The log handler reads the span from the context. [C11-3, C11-5]
   - 修法從每個請求開一個 span 開始。log handler 從 context 讀 span。
-- `00:19` It adds the trace id to every log line. Now one trace id finds every line of one request. [C11-5]
-  - 它把 trace id 加進每一行 log。現在用一個 trace id，就找得到同一個請求的每一行。
+- `00:19` It adds the trace id to every request log line. Now one trace id finds every line of one request. [C11-5]
+  - 它把 trace id 加進每個請求的每一行 log。現在用一個 trace id，就找得到同一個請求的每一行。
 - `00:26` The metric label is the route pattern, not the raw path. A raw path with each product id would be a new series every time. [C11-8]
   - 指標的標籤用路由樣式，不用原始路徑。每個商品編號的原始路徑，都會變成一條新的序列。
-- `00:34` The full story is in chapter 11 of the long video.
+- `00:35` The full story is in chapter 11 of the long video.
   - 完整的故事，在長片的第 11 章。
 
 ## Claims quoted in this transcript

@@ -4,7 +4,7 @@
 
 - Code: tag `ep02`
 - Claims list: `docs/claims/ch02.json` (run `make claims` to check each one)
-- Length: 00:36
+- Length: 00:39
 - Each line is one segment: start time in the video first, claim ids last. The Chinese line under it is the sentence-by-sentence translation.
 
 - `00:00` The shop owner wants to sell one more product. Will a new product still be there after a restart?
@@ -15,9 +15,9 @@
   - 修法是把商品存進 PostgreSQL。我們寫 SQL，sqlc 產生 Go 程式碼。
 - `00:21` Service and handler did not change. ProductStore needs only List, and both versions have it. [C2-7]
   - service 和 handler 沒有改動。ProductStore 只需要 List，兩個版本都有。
-- `00:27` A test closes the first pool and opens a second one. The new product is still there. [C2-12]
-  - 有個測試先關閉第一個連線池，再開第二個。新商品還在。
-- `00:32` The full story is in chapter 2 of the long video.
+- `00:27` A test closes the first pool and opens a second one. That is not a full API restart, but the new product is still there. [C2-12]
+  - 有個測試先關閉第一個連線池，再開第二個。這不是整個 API 重啟，但新商品還在。
+- `00:35` The full story is in chapter 2 of the long video.
   - 完整的故事，在長片的第 2 章。
 
 ## Claims quoted in this transcript
