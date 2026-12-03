@@ -1,6 +1,80 @@
 # TODO
 
-- [ ] **接手多語言計畫指揮窗，等作者看 C# 先行章並盯 P0b 錄影渲染**（交接自「go-shop｜多語言計畫指揮台（第九窗）｜進行中」）
+- [ ] **接手多語言計畫指揮窗，驗收 cs-shop#8 與 shop-contract#7 後收 ch08、開 ch09，收 P0f 中文配音試作**（交接自「go-shop#56｜第十六指揮窗 收 P0b、ch06｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）；`gh pr merge` 被 auto mode 擋，要請作者按（作者明說「你幫我」才代按）。同時最多兩條線；P1 第三段一章一個 PR，前一章 tag 打好才開下一章；必過等級只增不減；修正上限 2 輪。公開 repo 不寫本機路徑與使用者名稱。「還要使用者決定的事」直接在回覆裡給作者。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56 未併）。新窗認領後把標頭的第十六個指揮窗那句改成自己接手，並 SendMessage 告訴 ch08 執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521` 與 P0f 窗 `local_716ee482-1a9b-41cc-8111-6de056346a6d` 回報改送新窗。
+  - 現況：P0b、ch06（ep06）、ch07（ep07，shop-contract#6 已併）都是 accepted。ch08 到可驗停點：`newhand31/cs-shop#8`（`feat/ch08` @ ce4de44）與 `newhand31/shop-contract#7`（@ b5a34dd，只改 openapi.yaml），兩支 OPEN。下一步照計畫檔 P1 節驗收：全新 clone 冷跑①–⑥（④ 用 shop-contract#7 分支、`LEVEL=1-7`，⑤ go-shop 契約結果不變），開全新 checker r1（結論檔 `checker-cs-ch08-r1.md` 放共用筆記資料夾）。過了請作者合併兩支，請執行窗打 `ep08`、真 tag 冷跑 claimcheck，標 accepted，開 ch09（建議換新執行窗）。
+  - 現況：P0f `running`：程式完成（c9cfee7、71432ed、6d58cfa，英文回歸冷跑全過），作者同意關 llama-server，P0f 窗在背景跑 BreezyVoice 配 cs-ch01 中文。等結果後照計畫檔 P0f 節驗收；CER 門檻實測後請作者點頭；成片請作者看；提醒作者 llama-server 要不要重開（命令列檔在 P0f 的 log 資料夾）。
+  - 現況：作者待決：P0f 中文章長 480–1200 秒；畫面英文字不翻；加 opencc 讓英文快取重跑一次；CER 門檻；go-shop `internal/payment/ecpay/ecpay.go` 的 `url.QueryEscape` 不編 `~`（與 cs-shop ch07 修掉的同一個 bug）何時另開一片修；Go 系列 ch09、ch12 組裝長片前要重渲染；go-shop PR 56 何時併。
+  - 現況：封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，併 go-shop#57 與 cs-shop#6 後收 P0b、ch06，派 P0f、開 ch07**（交接自「go-shop#56｜第十五指揮窗 複審 ch06 與 P0b｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示（2026-12-02 經協調窗 `local_cb9273e6-fc32-4611-bbf8-15ccb22061e0` 重申）：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）、收尾、封存、開下一步；有疑慮才問作者。推進完回協調窗一份「還要使用者決定的事」清單。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`）。新窗認領後把標頭的第十五個指揮窗那句改成自己接手。
+  - 現況：P0b `verifying`：機器驗收全過、第 3 輪 checker PASS（`checker-p0b-r3.md`），產線本機 `main` 已 merge --no-ff（2d5490b）。`newhand31/go-shop#57`（head 5f36b8e）的 `gh pr merge` 被 auto mode 擋，等作者按合併。併後：標 accepted（證據填 merge commit）、派 P0f（驗收指令草案的 ch05 改寫成 cs-ch01，先處理計畫檔 P0f 證據欄的派工前待定①–④）。執行窗 `local_502339a4…` 在重渲染 ch01、02、07、08、09、11、12（給作者看的成片，不擋合併）。
+  - 現況：P1 ch06 機器驗收與第 2 輪 checker 全過（`checker-cs-ch06-r2.md`）。`newhand31/cs-shop#6`（head 4ef3e88）的 `gh pr merge` 被 auto mode 擋，等作者按合併。併後：請執行窗 `local_b817b226…` 在 merge commit 打 `ep06`，用真 tag 的全新 clone 重跑③（`claimcheck -strict docs/claims/ch06.json`），標 accepted，開 ch07（帶 L2 補 `/orders/{id}`、checker L5 死結突變改確定性）。
+  - 現況：待記低等事項：P0b N4（ch09「Double 11」與 ch10「Singles' Day」名稱不一，要改口播才統一，指揮窗決定先不修）、N5（go-shop `docs/transcripts/chapters.txt` 時間與 ch13 章名過期，組裝長片那片重生）、r3 L1–L3（預告卡檢查只比卡片、章數寫死 13、ch12 卡片雙冒號）。
+  - 現況：作者待決：按合併 go-shop#57、cs-shop#6；P0b 12 張縮圖草稿審；P0b 成片公開前作者看；go-shop PR 56 何時併；cs-ch01 三張縮圖選一張。
+  - 現況：封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗 `local_fa860364…` 在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+
+- [x] **接手多語言計畫指揮窗，複審 cs-shop ch06 與 P0b 的修正第 1 輪**（交接自「go-shop#56｜多語言計畫指揮台（第十四窗）｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示（2026-12-02 經協調窗 `local_cb9273e6-fc32-4611-bbf8-15ccb22061e0` 重申）：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）、收尾、封存、開下一步；有疑慮才問作者。推進完回協調窗一份「還要使用者決定的事」清單。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`）。新窗認領後把標頭的第十四個指揮窗那句改成自己接手。
+  - 現況：P1 ch06 `fixing(1)`：`newhand31/cs-shop#6` head 0d1cd98 冷跑②③④⑥全過（L1、L3、L4、L5 PASS），checker 第 1 輪 FAIL（M1 沒有測試重現超賣，另 L1–L4），已送回執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521`。它回報新 head 後：全新 clone 重跑②③④⑥（Docker 項另一份 clone），`rounds.py delta --repo <clone> --branch feat/ch06 --base main`（clone 先 `checkout -B feat/ch06 <新 head>`），開全新 checker 增量複審，結論檔 `checker-cs-ch06-r2.md` 寫進共用筆記資料夾 `local_2c3911d7-3767-4bf0-bfac-aaaf7d0a4662`。過了就 `gh pr merge 6 -R newhand31/cs-shop --merge --match-head-commit <head>`、請執行窗打 `ep06`、真 tag 重跑③、標 accepted、開 ch07（L2 要補上）。
+  - 現況：P0b `fixing(1)`：`newhand31/go-shop#57`（舊 head e94b9ad）checker 第 1 輪 FAIL（M1–M4 章名預告、ch13 段序與說法、ch11 trace id），執行窗 `local_502339a4-6757-4173-a83c-702c27e2087b` 自報已修（產線 d38faa2、go-shop 615158c 未推），正重配音／重渲染（10 長片＋3 Short，約 4.5 小時，吃 CPU）。它跑完會推 go-shop 並回報兩邊最終 head。之後：產線全新 clone（`git clone C:/w/gsv-p0c`）`npm ci`、`uv sync --frozen`、`VERIFY_COLD=1 npm run verify`，24 支各跑 `voice`、`align`（`PRONUNCIATION_STRICT=1`）、`captions`（`CLAIMS_REF=origin/feat/p0b-chapters-a`，go-shop 主 checkout 要先 fetch）；go-shop 新 head 全新 clone 跑 `go run ./cmd/claimcheck -strict`（舊 head 150 passed）；增量 checker 結論檔 `checker-p0b-r2.md`。全過就併 PR 57、產線本機 `git merge --no-ff feat/p0b-chapters-a`、標 accepted，然後派 P0f。
+  - 現況：作者待決：P0b 12 張縮圖草稿審；P0b 成片公開前作者看；go-shop PR 56 何時併；cs-ch01 三張縮圖選一張。
+  - 現況：封存：P0b 舊窗 `local_4753e6ab…` 已封存（2026-12-02）。第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗 `local_fa860364…` 在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，驗收 cs-shop ch06 並盯 P0b 渲染**（交接自「go-shop#56｜指揮多語言計畫 P1 ch05→ch06｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）、收尾、封存、開下一步；有疑慮才問作者。第十三個指揮窗用 `gh pr merge --merge --match-head-commit` 自己併過 `newhand31/cs-shop#5`，沒被 auto mode 擋；被擋時整理清單請作者按。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`），作者按合併前 main 看不到。新窗認領後把標頭的第十三個指揮窗那句改成自己接手。
+  - 現況：P1 第三段 ch02–ch05 accepted（`ep02` 0853a6a、`ep03` 86c8af4、`ep04` 5edcfa4、`ep05` 3d951cc）。ch06 已交執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521`（分支 `feat/ch06`，必過清單至少 L1、L3、L4，L5 能過就加），一起修 ch05 checker 第 2 輪的 N1（C5-3「作業系統亂數產生器」沒檢查，ep05 不移，ch06 起補或記缺口）、N2（quantity 溢位時 C# 回 `quantity`、go-shop 回 `productId`）、N3（整合測試主機沒 Dispose）。它回報 PR 號與 head sha 後，照計畫檔 P1 節①–⑥在全新 clone 冷跑（clone 放 scratchpad；Docker 項另開一份 clone 跑，別跟 checker 搶同一份 build 輸出），開全新 checker（opus、唯讀，結論檔寫進共用筆記資料夾 `local_2c3911d7-3767-4bf0-bfac-aaaf7d0a4662`），輪數用 `rounds.py --repo <clone> --branch feat/ch06 --base main` 記（REJECT 要帶 `--findings <結論檔>`；本機分支先 `checkout -B` 到新 head 再跑 delta）。主張的 dotnet test 檢查要帶 `-- xUnit.FailSkips=true`；C5-1 起有主張要 Docker，claimcheck 要在有 Docker 時跑。
+  - 現況：P0b 其餘 12 章由新窗 `local_502339a4-6757-4173-a83c-702c27e2087b` 接手（兩個鍵已認領；`go-shop` 的 `feat/p0b-chapters-a` e94b9ad 已推；產線 126e895 自述 test/typecheck/verify 過）。它在跑 Remotion 渲染（不用 Docker、吃 CPU），claimcheck 全量在背景重跑；錄影要 Docker 前會通知指揮窗。Docker 時段問它。到可驗停點照 orchestrate 第 3 節驗。
+  - 現況：P0f 作者點頭、先行章 cs-ch01、等 P0b 做完才派；派前把驗收指令改寫成 cs-ch01，並跟 ComfyUI 窗協調 GPU 時段。
+  - 現況：待排：`shop-contract` 的 `docs/gaps.md` 文字跟④修訂矛盾；L08 在慢機器上抖；M3 產線章長閘門 regex 不認 `cs-chNN`；ch01–04 主張的正向檢查沒有 FailSkips（tag 不移，已記缺口）；`newhand31/shop-web#3` 與 ch01 縮圖等作者。封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗鏈在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、`shop-web`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，驗收 cs-shop ch05 並盯 P0b 換窗**（交接自「go-shop#56｜指揮多語言計畫 P1 第三段 ch03→ch04｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示（2026-12-01 重申）：全新 checker 審過、沒有中高疑慮就合併、收尾、封存、開下一步；有疑慮才問作者。auto mode 擋 `gh pr merge` 時整理清單請作者按（2026-12-01 作者說「你幫我」後指揮窗自己併過 cs-shop#3、#4、shop-contract#5）。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`），作者按合併前 main 看不到。新窗認領後把標頭的第十二個指揮窗那句改成自己接手。
+  - 現況：P1 第三段 ch02、ch03、ch04 accepted（`ep02` 0853a6a、`ep03` 86c8af4、`ep04` 5edcfa4）。ch05 已交執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521` 開（分支 `feat/ch05`，契約 L4，必過清單至少 L1、L3，一起修 ch04 checker 的 N-1：`/metrics/<任何>` 不限流）。它回報 PR 號與 head sha 後，照計畫檔 P1 節①–⑥在全新 clone 冷跑（clone 放 scratchpad，別 `rm -rf` 重建）、開全新 checker（opus、唯讀，結論檔寫共用筆記資料夾），輪數用 `rounds.py --repo <clone> --branch feat/ch05 --base main` 記（本機分支要先 `checkout -B` 到新 head 再跑 delta）。
+  - 現況：P0b 其餘 12 章換窗中：前窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638` context 滿，已請它停手、補便條、release 兩個鍵 `local/go-shop-video:feat/p0b-chapters-a`、`newhand31/go-shop:feat/p0b-chapters-a`、跑 wrapup，回「已交棒」與 sha；收到後轉告新窗 `local_502339a4-6757-4173-a83c-702c27e2087b`「可以接手」（它在等，只讀不寫）。新窗查到前窗在 go-shop worktree `p0d-pay-and-orders-e425cd` 有 `docs/transcripts/ch*.md` 未 commit。Docker 時段改問新窗。到可驗停點照 orchestrate 第 3 節驗。
+  - 現況：P0f 作者 2026-12-01 點頭、先行章改 cs-ch01、授權已查證（Apache-2.0）；作者定「等 P0b 做完再派」，P0f 接 P0b 的線。派前要把驗收指令從 ch05 改寫成 cs-ch01，並跟 ComfyUI 窗協調 GPU 時段。
+  - 現況：待排：`shop-contract` 的 `docs/gaps.md` 文字跟④修訂矛盾；L08 在慢機器上抖；M3 產線章長閘門 regex 不認 `cs-chNN`；`newhand31/shop-web#3` 與 ch01 縮圖等作者。封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗鏈（`local_fa860364…` 是前 P0b 窗的父窗）在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、`shop-web`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，收 cs-shop ch03 並開 ch04**（交接自「go-shop#56｜指揮多語言計畫 P1 第三段｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示（2026-11-30）：fresh checker 審過、沒有中高疑慮就合併、收尾、封存、開下一步；只在每系列先行章、機器修三輪不過、公開發佈、P7 動工前介入。auto mode 擋 `gh pr merge` 時整理清單請作者按。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`）；作者按合併前 main 看不到。新窗認領後把標頭的第十一個指揮窗那句改成自己接手；PR 56 併掉之後狀態改走新的 `feat/` 分支。
+  - 現況：ch02 accepted（`ep02` 指 0853a6a）。ch03：`newhand31/cs-shop#3`（head 04adefb）、`newhand31/shop-contract#5`（head d4da558）機器驗收①–⑥全過、全新 checker 第 2 輪 PASS（rounds.py APPROVE），`gh pr merge` 被 auto mode 擋，等作者按。併後請執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521` 在 merge commit 打 `ep03` 回報 sha，新指揮窗用真 tag 重跑③（`claimcheck -strict docs/claims/ch03.json`），過了標 ch03 accepted、請執行窗開 ch04，並把 checker 的 N1（空內容的 429、503 錯誤碼要用 `rate_limited`、`busy`）、N2（`ApiError.cs` 註解用語）一起處理。checker 結論檔在第十指揮窗的共用筆記資料夾 `checker-cs-ch03-r1.md`、`-r2.md`。
+  - 現況：已定的決策（計畫檔④修訂，e64c904）：每章 PR 列「本 tag 必過的等級清單」，清單只增不減，沒列的等級寫明缺什麼、哪章補；本章概念沒有等級可過時用 cs-shop 自己的測試＋帶 `output_contains` 的主張證明；ch12、ch13 的 tag 要 L1–L11 全 PASS。契約測試本身不拆。
+  - 現況：待排：`shop-contract` 的 `docs/gaps.md` 寫「每個 tag 通過到自己章節的等級」，跟④修訂矛盾，要改文字；shop-contract L08 在慢機器上會抖；M3 產線章長閘門 regex 不認 `cs-chNN`（等 P0b 不再改產線 `scripts/`）；第四段配音影片等 P0b 與 M3 之後規劃。`newhand31/shop-web#3` 等作者按合併；ch01 三張縮圖作者還沒選。P0f 未點頭不派。同時最多兩條線。
+  - 現況：時段規則：Docker 契約測試等重活前先 SendMessage 問 P0b 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`（2026-11-30 它閒置、沒錄影渲染；它在 go-shop 的認領已 STALE）。P0b 產線 `feat/p0b-chapters-a` 仍是 126e895，不是可驗停點。
+  - 現況：封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗鏈在 P0b 做完前不封；封父窗前先建子孫樹。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、`shop-web`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，收 cs-shop ch02 並逐章驗收 P1 第三段**（交接自「go-shop｜多語言計畫第十指揮台｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
+  - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十一個指揮窗）。這份計畫檔改動與本 todo 在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56），作者按合併前 main 看不到；auto mode 擋 `gh pr merge`，要作者按。
+  - 現況：P1 先行章 ch01 作者 2026-11-29 放行。產線本機 `main` 已 `git merge --no-ff feat/p1-cs-ch01`（08faee2）；`newhand31/shop-web#3`（head c6a3151）等作者按合併；三張縮圖作者還沒選。P1 狀態 `running`（整片 13 章）。
+  - 現況：P1 第三段（ch02–ch13 的 cs-shop 程式、tag、主張、契約等級，不做配音影片）驗收指令①–⑥寫在計畫檔 P1 節。執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521`（sonnet），一章一個 PR。ch02：`newhand31/cs-shop#2`（00a7970）、`newhand31/shop-contract#4`（8c1a756）機器驗收全過、全新 checker PASS（6 條 low，已轉給執行窗 ch03 起處理），等作者按合併。併後執行窗打 `ep02` 並回報 sha，指揮窗用真 tag 重跑 `claimcheck -strict docs/claims/ch02.json`，過了 ch02 才算完、執行窗開 ch03。驗收用的全新 clone 在本機 `p1s3-verify/`（長期 worktree 根目錄底下），每章重新 clone 或 fetch 到新 head。
+  - 現況：契約測試的 go-shop 迴歸在慢機器上 L08 會抖（新訂單讀到 expired），重跑即過；待排一片放寬 shop-contract L08 的時間。M3 產線章長閘門 regex 不認 `cs-chNN`，等 P0b 不再改產線 `scripts/` 再另開一片。第四段（12 章配音影片）等 P0b 錄影渲染做完與 M3 之後再規劃。P0f 點頭欄空著，不派。同時最多兩條線（P0b、P1）。
+  - 現況：時段規則：Docker 契約測試、k6、配音、錄影、渲染等重活前先 SendMessage 問 P0b 12 章窗 `local_4753e6ab-e501-46b2-93dd-4579e9d79638`；它開錄影渲染前會通知指揮窗排序列。12 章窗：產線 `feat/p0b-chapters-a` HEAD 126e895（已含產線 main 08faee2），prep/voice/align/captions 都過，還沒錄影渲染；`go-shop` 的 `feat/p0b-chapters-a`（b8573a9、27b23f7）未推。它 context 已滿，可能換窗，交接在它的共用資料夾 progress.md，新窗會告知 local_ id。到停點照 orchestrate 第 3 節驗。
+  - 現況：封存：P1 第二段執行窗 `local_5f2524e0…` 已請它 wrapup。第七、第八、第九指揮窗與 P1 第二段執行窗都已收尾；封存前先看 `list_sessions {"linked": true}` 與 archive-gate。先行章窗鏈（`local_fa860364…`、`local_ec80beeb…`、`local_2e9951ea…`、`local_cb9273e6…`）在 P0b 做完前不封。第十指揮窗是第三段執行窗的父窗，第三段做完前不封。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：影片產線、`shop-contract`、`shop-web`、`cs-shop`。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，等作者看 C# 先行章並盯 P0b 錄影渲染**（交接自「go-shop｜多語言計畫指揮台（第九窗）｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者只在每個系列的先行章、機器修三輪不過、公開發佈、P7 動工前介入。
   - 現況：計畫檔是正本：`docs/plans/2026-11-24-polyglot-program.md`。標頭寫「交接中」，新窗認領後改成自己（第十個指揮窗）。
   - 現況：P1 狀態 `decision`。第二段機器驗收全過：產線 `feat/p1-cs-ch01` 00d71f8 全新 clone 冷跑②③④（配音 592.1 秒）、`newhand31/shop-web#3`（c6a3151）冷跑⑤，全新 checker 第 2 輪 PASS。成品是指揮窗冷跑的產出，放在本機驗收資料夾 `p1-verify/out/`（長期 worktree 根目錄底下；長片、兩條 SRT、Short、三張縮圖）。P1 執行窗 `local_5f2524e0-7eb3-4935-adf0-0ca23448019f` 自己 `out/` 裡是修正前的舊版，不要拿給作者。作者說可以後：併 `shop-web#3`（merge commit、不刪分支）、產線 `git merge --no-ff feat/p1-cs-ch01` 進本機 `main`，P1 執行窗 wrapup，再派其餘 12 章（先跟作者確認是否同一執行窗續做）。作者要改就 SendMessage 回 P1 執行窗修，重配音前照時段規則問 12 章窗。
