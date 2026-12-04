@@ -7,6 +7,12 @@
 
 <!-- entries below, newest first -->
 
+## [2026-12-04] cs-shop 公開前，事後驗收沒過的集數 tag 可以搬
+- 選了: cs-shop 轉公開前，事後驗收沒過的集數 tag 可以搬到修正後的 merge commit（先例：ep08 從 77282a9 搬到 ch08 修正 PR 的 merge commit）；轉公開後一律不移。ep01–ep07 不動。
+- 否決: 不搬、另打新 tag（例如 ep08-fix）：集數 tag 名會跟 go-shop 對不上，ep08 也會一直指向已知有問題的 commit。
+- 因為: ep08 是作者先併 PR、指揮台事後驗收時才打的，全新 checker 第 1 輪 FAIL（M1 交易沒被測試證明、M2 測試競態、M3 重寄說法過頭）。repo 還是私人的，搬 tag 不影響外部使用者。代價是本機各 clone 要 `git fetch --tags --force`。作者 2026-12-04 在第七個指揮窗用選項選「搬到修正後」。
+- refs: `docs/plans/2026-11-24-polyglot-program.md` P1 節；newhand31/cs-shop#8；newhand31/go-shop#59；checker-cs-ch08-r1.md
+
 ## [2026-12-02] 前端維持 Next.js（複決）：商品走 RSC+ISR、購物車由瀏覽器直打 API，否決 rewrites 代理
 - 選了: 本筆是複決，結論同 2026-11-24「多語言計畫」與「前後端同片」：前端維持 Next.js（SSR 全端框架＋shadcn），視覺要漂亮。補上資料流的做法：商品列表與商品頁由 Server Component 抓、ISR 快取約 60 秒；購物車、結帳、訂單由瀏覽器直接打 Go API 並帶 session cookie；Go API 補 CORS middleware（只允許前端網域、開 Allow-Credentials），前後端放同一主網域的子網域，沿用 SameSite=Lax。
 - 否決: Next.js rewrites 代理 API（所有訪客共用 Next server 一個 IP 的限流額度，人一多就整站 429）；Vite SPA＋Go embed 由 API 自己提供（同網域、無限流問題，但不符合真實電商的 SSR／SEO，也違反 11-24 的前端選型）。
