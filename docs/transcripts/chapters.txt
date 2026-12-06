@@ -1,13 +1,13 @@
-00:00 第 1 章　老闆說明天開賣
-06:09 第 2 章　商品要存起來
-12:54 第 3 章　API 的錯誤格式不一致
-19:27 第 4 章　有人亂打 API
-25:05 第 5 章　購物車換一台機器就空了
-31:27 第 6 章　超賣
-38:28 第 7 章　付兩次錢
-46:16 第 8 章　信沒寄出
-52:37 第 9 章　庫存被佔
-59:38 第 10 章　雙 11 打爆資料庫
-1:06:30 第 11 章　半夜查不到原因
-1:12:26 第 12 章　部署時進行中的結帳被切斷
-1:18:33 第 13 章　番外　踩坑合集
+0:00 Chapter 1: The boss says we open tomorrow
+9:32 Chapter 2: Products have to be stored
+19:32 Chapter 3: The API's error format is inconsistent
+29:06 Chapter 4: Someone is hammering the API
+38:11 Chapter 5: The cart is empty on a different machine
+47:01 Chapter 6: Oversell
+56:17 Chapter 7: Paid twice
+1:05:34 Chapter 8: The confirmation email was never sent
+1:15:14 Chapter 9: The stock is held by an unpaid order
+1:25:11 Chapter 10: A sale takes the database down
+1:34:26 Chapter 11: Nobody can find the cause at midnight
+1:44:04 Chapter 12: A deploy cuts a checkout in half
+1:53:44 Chapter 13: Bonus: three Go pitfalls
