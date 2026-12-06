@@ -15,7 +15,7 @@
   - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56，worktree 在長期 worktree 根目錄的 `go-shop-conductor10`）。新窗認領後把標頭的第十五個指揮窗那句改成自己接手。
   - 現況：P0b `verifying`：機器驗收全過、第 3 輪 checker PASS（`checker-p0b-r3.md`），產線本機 `main` 已 merge --no-ff（2d5490b）。`newhand31/go-shop#57`（head 5f36b8e）的 `gh pr merge` 被 auto mode 擋，等作者按合併。併後：標 accepted（證據填 merge commit）、派 P0f（驗收指令草案的 ch05 改寫成 cs-ch01，先處理計畫檔 P0f 證據欄的派工前待定①–④）。執行窗 `local_502339a4…` 在重渲染 ch01、02、07、08、09、11、12（給作者看的成片，不擋合併）。
   - 現況：P1 ch06 機器驗收與第 2 輪 checker 全過（`checker-cs-ch06-r2.md`）。`newhand31/cs-shop#6`（head 4ef3e88）的 `gh pr merge` 被 auto mode 擋，等作者按合併。併後：請執行窗 `local_b817b226…` 在 merge commit 打 `ep06`，用真 tag 的全新 clone 重跑③（`claimcheck -strict docs/claims/ch06.json`），標 accepted，開 ch07（帶 L2 補 `/orders/{id}`、checker L5 死結突變改確定性）。
-  - 現況：待記低等事項：P0b N4（ch09 與 ch10 對同一天的英文說法不一（P0g 已統一成 Singles' Day），要改口播才統一，指揮窗決定先不修）、N5（go-shop `docs/transcripts/chapters.txt` 時間與 ch13 章名過期，組裝長片那片重生）、r3 L1–L3（預告卡檢查只比卡片、章數寫死 13、ch12 卡片雙冒號）。
+  - 現況：待記低等事項：r3 L1–L3（預告卡檢查只比卡片、章數寫死 13、ch12 卡片雙冒號）。
   - 現況：作者待決：按合併 go-shop#57、cs-shop#6；P0b 12 張縮圖草稿審；P0b 成片公開前作者看；go-shop PR 56 何時併；cs-ch01 三張縮圖選一張。
   - 現況：封存：第十指揮窗 `local_31da6250…` 是第三段執行窗的父窗，第三段做完前不封；先行章窗 `local_fa860364…` 在 P0b 做完前不封；封父窗前先建子孫樹。
   - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、影片產線。

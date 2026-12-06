@@ -7,7 +7,7 @@ Draft for the description of the 13-chapter long film. Upload and publishing are
 Build a real online shop in Go, from "the boss says we open tomorrow" to a deploy that does not cut a checkout in half.
 Thirteen chapters, each one a real problem a shop runs into, with the code that fixes it.
 
-Code: https://github.com/newhand31/go-shop (each chapter has a tag, ep01 … ep13)
+Code: https://github.com/newhand31/go-shop (each chapter has a tag, ep01 … ep12, ep13-pitfalls)
 Subtitles: English and Traditional Chinese (CC).
 
 ## Chapters
