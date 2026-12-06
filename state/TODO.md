@@ -1,6 +1,17 @@
 # TODO
 
-- [ ] **接手多語言計畫指揮窗，驗收 cs-shop#8 與 shop-contract#7 後收 ch08、開 ch09，收 P0f 中文配音試作**（交接自「go-shop#56｜第十六指揮窗 收 P0b、ch06｜進行中」）
+- [ ] **接手多語言計畫指揮窗，收 P0f、P0g 與 cs-shop ch08 修正**（交接自「go-shop｜指揮多語言計畫（P0g、盯 P0f／P1）｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）；`gh pr merge` 被 auto mode 擋就請作者按。同時最多兩條線；修正上限 2 輪；公開 repo 不寫本機路徑與作者帳號名（P0g 的驗收 grep 也不能把帳號名寫進檔）。
+  - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-11`（newhand31/go-shop#59 未併，head a77b453）。新窗認領同一個工作鍵，把標頭第十七個指揮窗那句改成自己接手；首要請作者併 PR 59。
+  - 現況：P0f `verifying`：產線 `feat/p0f-zh-voice`（cb76b9e）已 --no-ff 併進產線本機 `main`（8f205ed）；配音窗 `local_d6581f82…` 自述 `verify:zh` exit 0、CER 4.19%，沒有審查戳記。第十七窗派的冷跑 worker 與 checker 在 app 重啟時中斷，沒留下結論檔，要重派（全新 clone 冷跑 P0f 驗收指令；checker 審 `git diff 2d5490b 8f205ed`，結論檔 `checker-p0f-r1.md`）。過了再請作者看 cs-ch01 中文成片。
+  - 現況：P0g `verifying`：執行窗 `local_9f50ce09-9099-4edc-b7e1-8a41d6ef1c5b` 自述 13 章同一 commit 重渲染、①–⑥ exit 0、`long.mp4` 7375.7 秒。newhand31/go-shop#60（head 03cab78）OPEN；產線分支 `feat/p0g-longfilm` 在本機。照 orchestrate 第 3 節實查、冷跑、開全新 checker r1；過了把長片、SRT、時間戳、說明欄草稿交作者看。
+  - 現況：P1 `fixing(2)`：ch08 已併（77282a9）、`ep08` 已打在 77282a9。修正窗 `local_81e70c9f-2c63-4af5-ab3c-5556fe4e8058` 開 newhand31/cs-shop#9，第 2 輪 checker FAIL（M1 只修一半），已交修正第 2 輪，head 4a57051。下一步開全新 checker r3（增量，看 M1；結論檔 `checker-cs-ch08-r3.md`）；過了請作者併 PR 9，`ep08` 搬到新 merge commit（作者 12-04 決策：公開前可搬），冷跑②–⑥，標 ch08 accepted，修正窗接 ch09；不過就轉待拍板。
+  - 現況：checker 結論檔都在第七個指揮窗 `local_4aa85eac…` 的共用筆記資料夾（side-session-notes 底下）。
+  - 現況：作者待決：C# 第 1 章縮圖還沒挑；go-shop `internal/payment/ecpay/ecpay.go` 的 `url.QueryEscape` 不編 `~` 何時另開一片修；go-shop 歷史裡的本機路徑要不要改寫歷史。
+  - 檔案：`docs/plans/2026-11-24-polyglot-program.md`、`state/TODO.md`；另外的 repo：`cs-shop`、`shop-contract`、影片產線。
+  - 完成的樣子：計畫檔每片都是 accepted、handoff 或 dropped。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，驗收 cs-shop#8 與 shop-contract#7 後收 ch08、開 ch09，收 P0f 中文配音試作**（交接自「go-shop#56｜第十六指揮窗 收 P0b、ch06｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 繼續推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）；`gh pr merge` 被 auto mode 擋，要請作者按（作者明說「你幫我」才代按）。同時最多兩條線；P1 第三段一章一個 PR，前一章 tag 打好才開下一章；必過等級只增不減；修正上限 2 輪。公開 repo 不寫本機路徑與使用者名稱。「還要使用者決定的事」直接在回覆裡給作者。
   - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-10`（PR newhand31/go-shop#56 未併）。新窗認領後把標頭的第十六個指揮窗那句改成自己接手，並 SendMessage 告訴 ch08 執行窗 `local_b817b226-3cd8-4713-bb2f-009124c2b521` 與 P0f 窗 `local_716ee482-1a9b-41cc-8111-6de056346a6d` 回報改送新窗。
   - 現況：P0b、ch06（ep06）、ch07（ep07，shop-contract#6 已併）都是 accepted。ch08 到可驗停點：`newhand31/cs-shop#8`（`feat/ch08` @ ce4de44）與 `newhand31/shop-contract#7`（@ b5a34dd，只改 openapi.yaml），兩支 OPEN。下一步照計畫檔 P1 節驗收：全新 clone 冷跑①–⑥（④ 用 shop-contract#7 分支、`LEVEL=1-7`，⑤ go-shop 契約結果不變），開全新 checker r1（結論檔 `checker-cs-ch08-r1.md` 放共用筆記資料夾）。過了請作者合併兩支，請執行窗打 `ep08`、真 tag 冷跑 claimcheck，標 accepted，開 ch09（建議換新執行窗）。
