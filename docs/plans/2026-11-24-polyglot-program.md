@@ -1,6 +1,6 @@
 # 多語言計畫：同一份契約，多個後端與前端系列（英文優先）
 
-- 指揮台：第十九個指揮窗 `local_0f7da485-1c6b-4df4-b629-c45b27478632`（2026-12-07 接手，驗收 cs-shop ch09 與 P0f 的修正第 1 輪）。第十八個指揮窗 `local_839b7ee9-be79-4862-a5d3-f49c9676c513`（2026-12-07 接手，重派 P0f 驗收、驗收 P0g、ch08 第 3 輪複審）因 context 過長交接。第十七個指揮窗 `local_218c8754-aef4-4ab5-a0a7-925a29b5b6e3`（2026-12-04 接手，新增 P0g 並派出、事後驗收 ch08 到修正第 2 輪、P0f 併入產線）因 context 過長交接。第十六個指揮窗 `local_e23d21ed-37d6-45a1-938f-ac55fae91365`（2026-12-03 接手，P0b 收成 accepted、收 ch06、派 P0f、開 ch07）已封存。第十五個指揮窗 `local_8d3d3c2a-1b89-453e-9328-fd2cdd95a121`（2026-12-02 接手，ch06 與 P0b 驗收審查全過、等作者按合併）因 context 過長交接。第十四個指揮窗 `local_9dbe72c9-378b-4b88-94e2-0047b129e72e`（2026-12-02 接手，驗收 ch06 與 P0b 第 1 輪、兩片都送回修正）因 context 過長交接。第十三個指揮窗 `local_8ef52847-85a2-4220-a97b-7d030bc67123`（2026-12-01 接手，收 ch05、開 ch06）因 context 過長交接。第十二個指揮窗 `local_2c3911d7-3767-4bf0-bfac-aaaf7d0a4662`（2026-12-01 接手，收 ch03、ch04）因 context 過長交接。第十一個指揮窗 `local_93900b1c-064d-4e5b-9d84-88a6bbc584af`（2026-11-29 接手，收 ch02、逐章驗收 P1 第三段到 ch03 審查通過）因 context 過長交接。第十個指揮窗 `local_31da6250-4184-423c-9f1b-e64191957105`（2026-11-29 接手，收 C# 先行章、規劃並驗收 P1 第三段 ch02）因 context 過長交接。第九個指揮窗 `local_c1ade8f2-96c7-48d4-b986-bdcbad3f6969`（2026-11-28 接手，驗收 P1 第二段到 decision）因 context 過長交接。第八個指揮窗 `local_b360d988-1f93-4ac7-87fc-b92b946b47c3`（2026-11-28 接手，派 P1 第二段、盯 P0b 其餘 12 章）因 context 過長交接。第七個指揮窗 `local_4aa85eac-329d-4c94-90b8-400d4d16c8bf`（2026-11-28 接手，驗併 P0b 產線分支）因 context 過長交接。第六個指揮窗 `local_07f03056-2122-4b77-8a5a-38b33e26fa89`（2026-11-26 接手，由第五個指揮窗開出）交接。第五個指揮窗 `local_ab8343fc-3c7f-4c21-8c4a-b57231401f97`（2026-11-26 接手）交接。第四個指揮窗 `local_49776d97-14be-43c4-89c4-23daa6dc0ed8`（2026-11-25 接手）因 context 過長交接。前三個指揮窗 `local_9ef31a99-8861-49a4-aa06-35dde6b89f39`、`local_ec80beeb-5c15-42d2-9d13-ba4177f78c20`、`local_2e9951ea-e36b-4957-bf04-350ce6475691` 都因 context 過長交接。規劃窗是 `local_cb9273e6-fc32-4611-bbf8-15ccb22061e0`。工作鍵 `newhand31/go-shop:polyglot-program`
+- 指揮台：第二十個指揮窗（2026-12-07 接手，驗收 cs-shop ch11、派 P2）。第十九個指揮窗 `local_0f7da485-1c6b-4df4-b629-c45b27478632`（2026-12-07 接手，收 ch09、ch10、P0f，派 ch11）因 context 過長交接。第十八個指揮窗 `local_839b7ee9-be79-4862-a5d3-f49c9676c513`（2026-12-07 接手，重派 P0f 驗收、驗收 P0g、ch08 第 3 輪複審）因 context 過長交接。第十七個指揮窗 `local_218c8754-aef4-4ab5-a0a7-925a29b5b6e3`（2026-12-04 接手，新增 P0g 並派出、事後驗收 ch08 到修正第 2 輪、P0f 併入產線）因 context 過長交接。第十六個指揮窗 `local_e23d21ed-37d6-45a1-938f-ac55fae91365`（2026-12-03 接手，P0b 收成 accepted、收 ch06、派 P0f、開 ch07）已封存。第十五個指揮窗 `local_8d3d3c2a-1b89-453e-9328-fd2cdd95a121`（2026-12-02 接手，ch06 與 P0b 驗收審查全過、等作者按合併）因 context 過長交接。第十四個指揮窗 `local_9dbe72c9-378b-4b88-94e2-0047b129e72e`（2026-12-02 接手，驗收 ch06 與 P0b 第 1 輪、兩片都送回修正）因 context 過長交接。第十三個指揮窗 `local_8ef52847-85a2-4220-a97b-7d030bc67123`（2026-12-01 接手，收 ch05、開 ch06）因 context 過長交接。第十二個指揮窗 `local_2c3911d7-3767-4bf0-bfac-aaaf7d0a4662`（2026-12-01 接手，收 ch03、ch04）因 context 過長交接。第十一個指揮窗 `local_93900b1c-064d-4e5b-9d84-88a6bbc584af`（2026-11-29 接手，收 ch02、逐章驗收 P1 第三段到 ch03 審查通過）因 context 過長交接。第十個指揮窗 `local_31da6250-4184-423c-9f1b-e64191957105`（2026-11-29 接手，收 C# 先行章、規劃並驗收 P1 第三段 ch02）因 context 過長交接。第九個指揮窗 `local_c1ade8f2-96c7-48d4-b986-bdcbad3f6969`（2026-11-28 接手，驗收 P1 第二段到 decision）因 context 過長交接。第八個指揮窗 `local_b360d988-1f93-4ac7-87fc-b92b946b47c3`（2026-11-28 接手，派 P1 第二段、盯 P0b 其餘 12 章）因 context 過長交接。第七個指揮窗 `local_4aa85eac-329d-4c94-90b8-400d4d16c8bf`（2026-11-28 接手，驗併 P0b 產線分支）因 context 過長交接。第六個指揮窗 `local_07f03056-2122-4b77-8a5a-38b33e26fa89`（2026-11-26 接手，由第五個指揮窗開出）交接。第五個指揮窗 `local_ab8343fc-3c7f-4c21-8c4a-b57231401f97`（2026-11-26 接手）交接。第四個指揮窗 `local_49776d97-14be-43c4-89c4-23daa6dc0ed8`（2026-11-25 接手）因 context 過長交接。前三個指揮窗 `local_9ef31a99-8861-49a4-aa06-35dde6b89f39`、`local_ec80beeb-5c15-42d2-9d13-ba4177f78c20`、`local_2e9951ea-e36b-4957-bf04-350ce6475691` 都因 context 過長交接。規劃窗是 `local_cb9273e6-fc32-4611-bbf8-15ccb22061e0`。工作鍵 `newhand31/go-shop:polyglot-program`
 - 決策（示範店面與全端旗艦片）：見 `state/DECISIONS.md` 2026-11-24「前後端同片」那一條
 - 決策：`state/decisions/2026-11-24-204538-5d23bfb0.md`（英文優先與配音）、`state/decisions/2026-11-24-204539-f51a378a.md`（多語言計畫）
 - 使用者點頭：2026-11-24 同意全部排程、自動推進、每系列先行章把關。2026-11-25 同意把各片的點頭欄填成 2026-11-24，P7 除外（動工前先問作者）
@@ -233,16 +233,16 @@
 
 - id：P2
 - 目標：前端共用篇 4 章（一支長片）：從契約產生 client、設計 token、錯誤碼對照、同一份 E2E
-- repo：shop-web
-- 檔案：`shop-web` 的 `packages/**`
-- 驗收指令：每章照「每章的驗收」表的前端章欄；派工前由指揮窗補成可執行指令
+- repo：shop-web（第二段另有影片產線）
+- 檔案：`shop-web` 的 `packages/**`、`apps/next/**`（只為接上共用套件）、`e2e/**`、`scripts/**`、`docs/claims/**`、`README.md`、`package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`
+- 驗收指令：分段派，比照 P1。**第一段只做 ch01「從契約產生 client」的程式、tag 與主張，不做配音與影片。** 指揮窗在全新 clone 冷跑，全部 exit 0：① `git diff --name-only origin/main...origin/feat/core-ch01` 每一行都在上面的檔案清單內；② PR 以 merge commit 併進 `main`、分支保留，annotated tag `core-ep01` 打在那個 merge commit 上並推到 origin（本 repo 之後還有別的前端系列，所以 tag 帶 `core-` 前綴）；③ tag 的乾淨 checkout 上 `pnpm install --frozen-lockfile`、`pnpm check:generated`（新增：產生的型別跟契約快照不一致就非零，並接進 `pnpm verify`）、`pnpm verify` 都 exit 0，E2E 對 `go-shop` 的 `main`，含 axe 零違規，以及商品、購物車、結帳三頁的截圖比對（`maxDiffPixelRatio` 不大於 0.01）；④ 用 `go-shop` 建的 `claimcheck.exe -strict docs/claims/core-ch01.json` exit 0，每條主張有 `claim_en`；主張要證明兩件事：手寫型別時契約改欄位名 typecheck 照樣過（錯的寫法），產生的型別時 typecheck 失敗且 `output_contains` 指到那個欄位名；手改產生檔時 `check:generated` 失敗；⑤ `pnpm record ch05` 仍 exit 0；⑥ 分支上 `git grep -nE "[A-Za-z]:[/\\\\](Users|w)[/\\\\]|AppData"` 沒有命中（看 git grep exit 1），沒有密鑰。第二段（ch01 的英文口播與中文 CC、配音、中文版、店面畫面）等第一段 accepted 後由指揮窗補指令；做完停下請作者看先行章。
 - 完成的樣子：該系列每章都過「每章的驗收」，長片過長片的驗收；先行章作者看過說可以。
 - 依賴：P0a,P0d,P0e2
 - 先行章：ch01
-- 執行者：未派
+- 執行者：第一段 子對話（sonnet，工作鍵 `newhand31/shop-web:feat/core-ch01`），第二十個指揮窗 2026-12-07 派
 - 點頭：2026-11-24
-- 狀態：planned
-- 證據：還沒開始
+- 狀態：running
+- 證據：第一段 2026-12-07 派出，還沒有 PR。
 
 ### P3 React（Next.js）
 
