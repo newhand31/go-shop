@@ -242,7 +242,7 @@
 - 執行者：第一段 `session:local_44be89fe-dced-44a7-8861-b0701e66a241（工作鍵 newhand31/shop-web:feat/core-ch01）`，sonnet，第二十個指揮窗 2026-12-07 派
 - 點頭：2026-11-24
 - 狀態：running
-- 證據：第一段 2026-12-07 派出，還沒有 PR。
+- 證據：第一段 2026-12-07 派出；`newhand31/shop-web#4`（OPEN head 5645278，`gh pr view` 實查），**還沒驗收**。
 
 ### P3 React（Next.js）
 
