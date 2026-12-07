@@ -1,6 +1,12 @@
 # TODO
 
-- [ ] **接手多語言計畫指揮窗，收 P0f、P0g 與 cs-shop ch08 修正**（交接自「go-shop｜指揮多語言計畫（P0g、盯 P0f／P1）｜進行中」）
+- [ ] **接手多語言計畫指揮窗，驗收 cs-shop ch09 與 P0f 的修正第 1 輪**（交接自「go-shop｜第十八指揮窗 收 P0f、P0g、ch08｜進行中」）
+  - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）；`gh pr merge` 被 auto mode 擋就請作者按。同時最多兩條線；修正上限 2 輪；公開 repo 不寫本機路徑與作者帳號名。要作者拍板的一律用選項按鈕問。
+  - 現況：計畫檔是正本：newhand31/go-shop 分支 `feat/polyglot-conductor-12`（PR newhand31/go-shop#61，未併，計畫檔之後的改動續推這支）的 `docs/plans/2026-11-24-polyglot-program.md`。P0g 已 accepted（go-shop#60 併成 4ff4c85、產線本機 main `--no-ff` 併成 8fd1756）。兩條線都在 `fixing(1)` 等子窗回報：①P1 ch09：`newhand31/cs-shop#10`（head d4a6cad 時冷跑全過、checker r1 FAIL 2 中，都是限制揭露不足），已 SendMessage 請 ch09 窗 `local_9be9a6a7-2769-4dfe-a421-2a0548ed5af4` 只改 README.md 與 docs/claims/ch09.json；結論檔 `checker-cs-ch09-r1.md`。②P0f：已請 P0f 窗 `local_d6581f82-935e-411f-9f12-253c831a5eb9` 從產線 main 8fd1756 開 `feat/p0f-fix1`，修 `checker-p0f-r1.md` 的 M1–M4 與 zh render 逾時。checker 結論檔都在第七個指揮窗共用筆記資料夾（side-session-notes 底下 `local_4aa85eac-329d-4c94-90b8-400d4d16c8bf`）。四個舊指揮窗與 ch02–ch08 舊執行窗已封存。
+  - 檔案：計畫檔（上）；本檔；cs-shop PR 10；產線本機 repo（主 checkout 在 source/repos 底下的 go-shop-video，`main` 8fd1756）。
+  - 完成的樣子：ch09 修正回來後：`gh pr view 10` 實查新 head、改動只在那兩檔、新 head 上 claimcheck ch09 exit 0（程式沒改，②④可沿用 d4a6cad 的冷跑），開全新 checker r2 增量複審（`rounds.py delta`）；過了請作者併 PR 10、在 merge commit 打 `ep09` 並推、真 tag 重跑③、標 ch09 accepted、ch09 窗接 ch10。P0f 修正回來後：全新 clone 冷跑（含 cs-ch01 中文冷重建、`verify:zh`）、全新 checker r2；過了請作者看 cs-ch01 中文成片、`--no-ff` 併進產線 main。計畫檔每片最終都是 accepted、handoff 或 dropped；PR 61 在計畫檔暫停改動時請作者併。
+  - 工作鍵：newhand31/go-shop:polyglot-program
+- [x] **接手多語言計畫指揮窗，收 P0f、P0g 與 cs-shop ch08 修正**（交接自「go-shop｜指揮多語言計畫（P0g、盯 P0f／P1）｜進行中」）
   - 目標：照 `docs/plans/2026-11-24-polyglot-program.md` 推進剩下的分片。作者常設指示：全新 checker 審過、沒有中高疑慮就合併（merge commit、不刪分支）；`gh pr merge` 被 auto mode 擋就請作者按。同時最多兩條線；修正上限 2 輪；公開 repo 不寫本機路徑與作者帳號名（P0g 的驗收 grep 也不能把帳號名寫進檔）。
   - 現況：計畫檔是正本，在 `go-shop` 分支 `feat/polyglot-conductor-11`（newhand31/go-shop#59 未併，head a77b453）。新窗認領同一個工作鍵，把標頭第十七個指揮窗那句改成自己接手；首要請作者併 PR 59。
   - 現況：P0f `verifying`：產線 `feat/p0f-zh-voice`（cb76b9e）已 --no-ff 併進產線本機 `main`（8f205ed）；配音窗 `local_d6581f82…` 自述 `verify:zh` exit 0、CER 4.19%，沒有審查戳記。第十七窗派的冷跑 worker 與 checker 在 app 重啟時中斷，沒留下結論檔，要重派（全新 clone 冷跑 P0f 驗收指令；checker 審 `git diff 2d5490b 8f205ed`，結論檔 `checker-p0f-r1.md`）。過了再請作者看 cs-ch01 中文成片。
