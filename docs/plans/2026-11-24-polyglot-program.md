@@ -214,6 +214,20 @@
 - 狀態：accepted
 - 證據：**accepted（2026-12-07 第十八個指揮窗）**：作者看過說「可以，幫我併」。指揮窗 `gh pr merge 60 --merge --match-head-commit`：`newhand31/go-shop#60` MERGED（merge commit 4ff4c85，分支保留）；產線本機 `main` `git merge --no-ff feat/p0g-longfilm`（merge commit 8fd1756，親代 8f205ed、4462146）。成片在組裝 checkout `out/long.mp4`，上傳由作者做。審查依據是 `checker-p0g-r2.md`（未另打 verdict.py 戳記）。P0f 修正線因此空出、已派。**第 2 輪機器驗收與審查全過，等作者看成片（2026-12-07 第十八個指揮窗）**：冷跑 worker（log `C:/w/gsv-p0g-r2logs/`）：全新 clone 4462146 `npm ci`、`uv sync --frozen`、`npm test`（96 過）、`npm run typecheck`、`VERIFY_COLD=1 npm run verify` 都 exit 0，Kokoro／whisper 12 段 0 快取；組裝 checkout `verify:long` ok 13 章 122.9 分，long.mp4 7375.709 秒、1 影像 1 音訊 0 字幕、13 章總和差 0.04 秒，13 份戳記 commit a467a69、dirty=false；複本換掉 ch03.mp4 後 verify:long exit 1（mp4Hash 不符）；兩 repo 無本機路徑、無帳號名；英文只剩 Singles' Day（「雙 11」只在中文舊稿 ep01／ep10 與 go-shop 中文文件，不在長片）；go-shop 85400ad claimcheck 150 passed；chapters.txt 等於 long.chapters.txt；說明欄 Kokoro 1、BreezyVoice 1、Apache-2.0 2。全新 checker 第 2 輪增量複審 PASS（0 高、0 中、1 低、3 資訊），結論檔 `checker-p0g-r2.md`：M1–M3、L1–L5 都修好，checker 自做 mp4 翻位元、改戳記、刪 manifest、改 code.json、改 clip 等突變都變紅；低：`sourceRepoPath` 兩條解析路徑沒測試。作者看過說可以後：併 `newhand31/go-shop#60`（head 85400ad）、產線 `git merge --no-ff feat/p0g-longfilm`（4462146），標 accepted。**修正第 1 輪已交，第 2 輪驗收中（2026-12-07 第十八個指揮窗）**：實查產線 `feat/p0g-longfilm` 4462146（461acdb 之上 a467a69、4462146），PR 60 head 85400ad；組裝 checkout `out/` 13 章已用 a467a69 重新戳記（render.json 含 codeHash、clipsHash、mp4Hash），long.* 重接。指揮台重派冷跑 worker（log 在 `C:/w/gsv-p0g-r2logs/`，含換 mp4 的突變）與全新 checker 第 2 輪增量複審（結論檔 `checker-p0g-r2.md`）。ch09 的冷跑與 checker 在上一個行程結束時中斷，也已重派。**冷跑全過、checker r1 FAIL，修正第 1 輪已交（2026-12-07 第十八個指揮窗）**：實查產線 `feat/p0g-longfilm` 461acdb（main=8f205ed 之上 4 個 commit：ae35c09、8551cf6、4141242、461acdb），PR 60 head 03cab78。改動清單外：產線 `.gitignore`、`package.json`，go-shop `state/TODO.md`，checker 判合理無夾帶。CPU 冷跑 worker（`CUDA_VISIBLE_DEVICES=-1`）①–⑥全 exit 0：全新 clone verify Kokoro／whisper 12 段 0 快取；`verify:long` ok 13 章；ffprobe long.mp4 7375.709 秒、1 影像 1 音訊無字幕軌、13 章總和差 0.04 秒；13 份 render.json 都是 8551cf6、dirty=false，ch01／09／12 分鏡雜湊自算相符；chapters 13 行、兩條長 SRT 各 2407 句遞增不重疊；每章英文配音 503.4–568.0 秒；ch09、ch10、ch12 strict voice／align／captions 0 快取、0 句念錯；兩 repo 無本機路徑、無帳號名；只剩 Singles' Day；claimcheck 150 passed；chapters.txt 與說明欄章節段等於 long.chapters.txt。log 在 `C:/w/gsv-p0g-r18logs/`。全新 checker r1 FAIL（0 高、3 中、5 低），結論檔 `checker-p0g-r1.md`：M1 渲染戳記漏 code.json 與 clip 錄影；M2 戳記沒綁輸出 mp4，換舊 mp4 仍過；M3 go-shop `docs/claims/ch10.json:3` 標題仍是「雙 11」。已 SendMessage 送回執行窗修（含 L1–L5）。**到可驗停點、待驗收（2026-12-06 第十七個指揮窗交接）**：執行窗自述 13 章同一 commit 重渲染、驗收①–⑥都 exit 0、`long.mp4` 7375.7 秒（未驗）。`newhand31/go-shop#60`（head 03cab78）OPEN，`gh pr view` 實查；產線分支 `feat/p0g-longfilm` 在本機（自述 ae35c09 起數個 commit，未實查）。下一窗：照 orchestrate 第 3 節實查兩邊 sha、改動在清單內、全新 clone 跑①④⑤⑥、組裝 checkout 跑②，再開全新 checker 第 1 輪；過了才把成片交作者看。`docs/plans/2026-11-17-trial-v1.md` 原本由另一個窗宣告；2026-12-04 第十七個指揮窗 `coord list` 實查沒有 go-shop 的其他開著的認領，P0g 可以改它第 7 行。`go-shop` 是公開 repo，本機路徑已在 git 歷史裡；P0g 只清 tip，要不要改寫歷史由作者決定。2026-12-04 實查成片位置：產線 worktree `gsv-p0c`（`feat/p0b-chapters-a` 218cdad）有 ch01–04、06–08、10、11、13 的 mp4，缺 ch09、ch12；ch05 在產線 worktree `gsv-p0b`（4a16a89，2026-11-27 渲染）。
 
+### P0h 中文版畫面字卡跟中文口播
+
+- id：P0h
+- 目標：分鏡字卡欄位（label、kicker、title、subtitle、heading、items）改存 `{ en, zh }`；中文版 render 用 zh 字卡，zh 字卡是同段 zh 口播的濃縮、平實體；程式名詞原樣，程式碼、終端機、店面畫面不翻；產線加「zh 字卡用詞對同段口播」檢查；中文縮圖；C# ch01 中文成片重 render。
+- repo：go-shop-video（本機）
+- 檔案：派之前定（分鏡格式與 render，跟 P0f、P1 配音線同一批檔）
+- 驗收指令：派之前寫成可執行指令
+- 完成的樣子：中文成片的字卡是中文且對得上同段口播；英文版畫面不變。
+- 依賴：P0f；等配音線空出再派
+- 執行者：
+- 點頭：
+- 狀態：planned
+- 證據：2026-12-09 由 go-shop 指揮窗 `local_83169718` 轉達作者決定（收窄 12-04「畫面英文不翻」）。決策 PR（分支 `feat/zh-scene-cards-decision`）查詢時還不存在；派之前要在 `state/DECISIONS.md` 查到那條決策。
+
 ### P1 C# 系列
 
 - id：P1
