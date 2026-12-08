@@ -7,6 +7,12 @@
 
 <!-- entries below, newest first -->
 
+## [2026-12-09] 中文版畫面字卡跟著中文口播（收窄 12-04「畫面英文不翻」）
+- 選了: 分鏡的畫面字卡欄位（label、kicker、title、subtitle、heading、items）改存 { en, zh }，跟 narration 一樣；中文版 render 用 zh 字卡，英文版不變。zh 字卡是同一段 zh 口播的濃縮，照 docs/plain-style-guide.md 寫（一句一主張、主詞寫明、數字寫全、一物一名）。程式名詞（檔名、型別、tag）兩版都原樣顯示；程式碼、終端機、店面畫面仍不翻。產線加一道檢查：zh 字卡的用詞要出現在同段 zh 口播裡，條列數與 en 相同。縮圖另出中文版。已出的 C# ch01 中文成片要重 render。
+- 否決: 維持英文字卡、只靠中文 CC（口播與畫面兩種語言，對照吃力）；render 時機器翻譯字卡（術語漂移、違反一物一名、沒辦法驗）；連程式碼註解與 UI 都中文化（違反識別字與註解用英文的規則，畫面跟 repo 對不上）。
+- 因為: 使用者 2026-12-09 在 go-shop 指揮窗問「中文版，影片圖片，需要改成中文嗎?」，接著說「想要可以配合口語，以及文案(目前風格)，給我建議」；看過推薦與三個替代方案後回「採用，記決策」。實查影片產線 C# ch01 分鏡：narration 有 en／zh，畫面字卡只有英文；第 3 段中文口播說「方案檔」，字卡寫 "No solution file CsShop.slnx"。
+- refs: docs/plans/2026-11-24-polyglot-program.md（P0f 節 2026-12-04 作者答覆「畫面英文不翻」，本條把它收窄到程式碼、終端機、店面畫面）；docs/plain-style-guide.md
+
 ## [2026-12-04] cs-shop 公開前，事後驗收沒過的集數 tag 可以搬
 - 選了: cs-shop 轉公開前，事後驗收沒過的集數 tag 可以搬到修正後的 merge commit（先例：ep08 從 77282a9 搬到 ch08 修正 PR 的 merge commit）；轉公開後一律不移。ep01–ep07 不動。
 - 否決: 不搬、另打新 tag（例如 ep08-fix）：集數 tag 名會跟 go-shop 對不上，ep08 也會一直指向已知有問題的 commit。
