@@ -226,7 +226,7 @@
 - 執行者：
 - 點頭：
 - 狀態：planned
-- 證據：2026-12-09 由 go-shop 指揮窗 `local_83169718` 轉達作者決定（收窄 12-04「畫面英文不翻」）。決策 PR（分支 `feat/zh-scene-cards-decision`）查詢時還不存在；派之前要在 `state/DECISIONS.md` 查到那條決策。
+- 證據：2026-12-09 由 go-shop 指揮窗 `local_83169718` 轉達作者決定（收窄 12-04「畫面英文不翻」）。決策 PR（分支 `feat/zh-scene-cards-decision`）查詢時還不存在；決策已進 main（`newhand31/go-shop#62` MERGED，0ce2af7，`state/decisions/2026-12-09-030632-7bd1372b.md`，指揮窗實查）。
 
 ### P1 C# 系列
 
