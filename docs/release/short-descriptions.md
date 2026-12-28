@@ -84,7 +84,7 @@ Description:
 
 ```text
 One IP sends 1000 requests to the product list in one second, and nothing limits it.
-The fix is a token bucket rate limiter, written as a middleware. When the bucket is empty, it replies 429 with a Retry-After header.
+The fix is a token bucket rate limiter, written as a middleware. When the bucket is empty, the limiter replies 429 with a Retry-After header.
 
 Full story (chapter 4): LONG_FILM_URL&t=1746s
 Code: https://github.com/newhand31/go-shop/tree/ep04
@@ -126,7 +126,7 @@ Description:
 
 ```text
 Three customers paid for the same monitor, and the warehouse has only one.
-The fix is SELECT ... FOR UPDATE inside a transaction: in the test, 20 buyers go after 1 monitor and exactly 1 succeeds.
+The fix is SELECT ... FOR UPDATE inside a transaction. In the test, 20 buyers go after 1 monitor and exactly 1 succeeds.
 
 Full story (chapter 6): LONG_FILM_URL&t=2821s
 Code: https://github.com/newhand31/go-shop/tree/ep06
