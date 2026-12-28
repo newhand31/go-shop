@@ -6,8 +6,8 @@ Drafts for the 13 Shorts. The author uploads and publishes them by hand.
 
 1. Upload the long film first.
 2. In this file, replace every `LONG_FILM_URL` with the long film's watch URL, in the form `https://www.youtube.com/watch?v=VIDEO_ID`. The `&t=NNNs` after it is the chapter start in seconds, so keep it. A `youtu.be/VIDEO_ID` URL would need `?t=NNN` instead.
-3. Links in a Shorts description may not be clickable. In YouTube Studio, also set the long film as the Short's related video.
-4. Both CC files exist for every Short: `shortNN.en.srt` (English) and `shortNN.zh.srt` (Chinese). English subtitles are already burned into the video. Upload the Chinese file as CC, and the English file too if you want a selectable track.
+3. URLs in Shorts descriptions are not clickable. In YouTube Studio, also set the long film as the Short's related video. This needs advanced feature access, and the long film must be public or unlisted.
+4. Both CC files exist for every Short, in the video pipeline's `out/` folder: `shortNN.en.srt` (English) and `shortNN.zh.srt` (Chinese). English subtitles are already burned into the video. Upload the Chinese file as CC, and the English file too if you want a selectable track.
 
 ## Short 1 (chapter 1)
 
@@ -84,7 +84,7 @@ Description:
 
 ```text
 One IP sends 1000 requests to the product list in one second, and nothing limits it.
-The fix is a token bucket rate limiter written as a middleware, which replies 429 with a Retry-After header when the bucket is empty.
+The fix is a token bucket rate limiter, written as a middleware. When the bucket is empty, it replies 429 with a Retry-After header.
 
 Full story (chapter 4): LONG_FILM_URL&t=1746s
 Code: https://github.com/newhand31/go-shop/tree/ep04
@@ -104,7 +104,7 @@ The cart is empty after a restart: moving it to Redis in Go
 Description:
 
 ```text
-The cart lived in the memory of the API, so a restart emptied it and two instances kept two separate carts.
+The cart lived in the memory of the API. A restart emptied it, and two instances kept two separate carts.
 The fix puts the cart in Redis, so both instances share it.
 
 Full story (chapter 5): LONG_FILM_URL&t=2291s
@@ -168,7 +168,7 @@ Description:
 
 ```text
 Saving the order and telling the email service are two writes, and nothing guarantees that both succeed.
-The fix writes an outbox row in the same transaction as the order, and a background worker sends it with limited retries.
+The fix writes an outbox row in the same transaction as the order. A background worker sends each row, with limited retries.
 
 Full story (chapter 8): LONG_FILM_URL&t=3934s
 Code: https://github.com/newhand31/go-shop/tree/ep08
@@ -189,7 +189,7 @@ Description:
 
 ```text
 An order took the last unit and was never paid, so nobody else can buy it.
-The fix is a scheduled job that releases orders left unpaid too long and returns the stock in the same transaction.
+The fix is a scheduled job that releases orders left unpaid too long. It returns the stock in the same transaction.
 
 Full story (chapter 9): LONG_FILM_URL&t=4514s
 Code: https://github.com/newhand31/go-shop/tree/ep09
@@ -210,7 +210,7 @@ Description:
 
 ```text
 A sale starts, every checkout request calls the database directly, and checkouts time out.
-The fix reserves stock with a Redis counter and uses a bounded channel that answers ErrBusy when the queue is full.
+The fix reserves stock with a Redis counter. It also uses a bounded channel that answers ErrBusy when the queue is full.
 
 Full story (chapter 10): LONG_FILM_URL&t=5111s
 Code: https://github.com/newhand31/go-shop/tree/ep10
@@ -251,8 +251,8 @@ A deploy cuts a checkout in half: graceful shutdown in Go
 Description:
 
 ```text
-A customer presses Pay during a deploy and the page turns white, because the program does not listen for SIGTERM and a cancel closes connections at once.
-The fix is srv.Shutdown, which lets running requests finish, and then the background goroutines stop.
+A customer presses Pay during a deploy, and the page turns white. The program does not listen for SIGTERM, and a cancel closes connections at once.
+The fix listens for SIGTERM and calls srv.Shutdown, so running requests finish. Then the background goroutines stop.
 
 Full story (chapter 12): LONG_FILM_URL&t=6244s
 Code: https://github.com/newhand31/go-shop/tree/ep12
@@ -272,7 +272,7 @@ The Go error that is not nil
 Description:
 
 ```text
-A function finds the product, yet the caller still takes the error branch, because an interface holding a nil pointer is not nil.
+A function finds the product, yet the caller still takes the error branch. An interface holding a nil pointer is not nil.
 The fix is to write return nil on the success path.
 
 Full story (chapter 13): LONG_FILM_URL&t=6824s
